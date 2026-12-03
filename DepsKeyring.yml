@@ -1,0 +1,6 @@
+# Python3-keyring dependencies for Gramps for GrampsWeb sync
+# Generated with flatpak-pip-generator --runtime=org.gnome.Sdk//49 --prefer-wheels=cryptography,cffi --wheel-arches=x86_64,aarch64 --yaml --output=DepsKeyring keyring
+name: DepsKeyring
+buildsystem: simple
+build-commands: []
+modules:
