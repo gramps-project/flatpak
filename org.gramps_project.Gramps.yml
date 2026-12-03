@@ -26,8 +26,10 @@ finish-args:
   - --socket=wayland
   - --socket=fallback-x11
   - --share=ipc
-#needs network access for maps
+# needs network access for maps
   - --share=network
+# needs to communicate with system keyring for storing GrampsWeb password
+  - --talk-name=org.freedesktop.portal.Secret
 # set the environment for app when run
   - --env=PYTHONPATH=/app/plugins/site-packages
   - --env=GI_TYPELIB_PATH=/app/lib/girepository-1.0
@@ -57,6 +59,8 @@ modules:
   - DepsMaps.yml
 # for network chart addon
   - DepsAddonNetworkChart.yml
+# for python3-keyring to work with GrampsWeb
+  - DepsKeyring.yml
 # Gramps
   - name: Gramps
     buildsystem: simple
