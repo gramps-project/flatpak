@@ -9,6 +9,7 @@ modules:
     config-opts:
       - -DEXIV2_ENABLE_BMFF=ON
       - -DEXIV2_ENABLE_INIH=OFF
+      - -DCMAKE_INSTALL_LIBDIR=lib
     builddir: true
     sources:
       - type: archive
