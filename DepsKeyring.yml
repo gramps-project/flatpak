@@ -5,6 +5,12 @@ name: DepsKeyring
 buildsystem: simple
 build-commands: []
 modules:
+  - name: dbus-python
+    buildsystem: meson
+    sources:
+      - type: archive
+        url: https://gitlab.freedesktop.org/dbus/dbus-python/-/archive/dbus-python-1.5.1/dbus-python-dbus-python-1.5.1.tar.gz?ref_type=tags
+        sha256: cab33626c4c2f69f9400eaa5a1b70b58f82c1220373258e45c3fe07a1958b544
   - name: python3-keyring
     buildsystem: simple
     build-commands:
@@ -35,9 +41,6 @@ modules:
       - type: file
         url: https://files.pythonhosted.org/packages/02/36/ecc85bc96c273dc8a11273ed4782272975e6338d4a3e9228621175edf0e3/jaraco_functools-4.6.0-py3-none-any.whl
         sha256: 99e3dc0060c5cbe8fcd1cdb36258e2a65ca40f1566b2033b12abb1bb44dd3c30
-      - type: file
-        url: https://files.pythonhosted.org/packages/b2/a3/e137168c9c44d18eff0376253da9f1e9234d0239e0ee230d2fee6cea8e55/jeepney-0.9.0-py3-none-any.whl
-        sha256: 97e5714520c16fc0a45695e5365a2e11b81ea79bba796e26f9f1d178cb182683
       - type: file
         url: https://files.pythonhosted.org/packages/81/db/e655086b7f3a705df045bf0933bdd9c2f79bb3c97bfef1384598bb79a217/keyring-25.7.0-py3-none-any.whl
         sha256: be4a0b195f149690c166e850609a477c532ddbfbaed96a404d4e43f8d5e2689f
