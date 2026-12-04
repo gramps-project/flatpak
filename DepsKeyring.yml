@@ -2,14 +2,16 @@
 # Adapted from flatpak-pip-generator --runtime=org.gnome.Sdk//49 --prefer-wheels=cryptography,cffi --wheel-arches=x86_64,aarch64 --yaml --output=DepsKeyring keyring
 # generated on 3 Dec 2026
 name: DepsKeyring
-buildsystem: simple
-build-commands: []
+# buildsystem: simple
+# build-commands: []
 modules:
   - name: dbus-python
     buildsystem: meson
+    config-opts:
+      - -Dpython.platlibdir=/app/lib/python3.13/site-packages
     sources:
       - type: archive
-        url: https://gitlab.freedesktop.org/dbus/dbus-python/-/archive/dbus-python-1.5.1/dbus-python-dbus-python-1.5.1.tar.gz?ref_type=tags
+        url: https://gitlab.freedesktop.org/dbus/dbus-python/-/archive/dbus-python-1.5.1/dbus-python-dbus-python-1.5.1.tar.gz
         sha256: cab33626c4c2f69f9400eaa5a1b70b58f82c1220373258e45c3fe07a1958b544
   - name: python3-keyring
     buildsystem: simple
