@@ -2,9 +2,18 @@
 # Adapted from flatpak-pip-generator --runtime=org.gnome.Sdk//49 --prefer-wheels=cryptography,cffi --wheel-arches=x86_64,aarch64 --yaml --output=DepsKeyring keyring
 # generated on 3 Dec 2026
 name: DepsKeyring
-buildsystem: simple
-build-commands: []
+# buildsystem: simple
+# build-commands: []
 modules:
+  # Jeepney is adequate for LM22 Cinnamon, but not for RHEL 9 and 10 based distros with Gnome or Deb 13 Gnome. KWallet also apparently requires dbus-python instead of jeepney.
+  - name: dbus-python
+    buildsystem: meson
+    config-opts:
+      - -Dpython.platlibdir=/app/lib/python3.13/site-packages
+    sources:
+      - type: archive
+        url: https://gitlab.freedesktop.org/dbus/dbus-python/-/archive/dbus-python-1.5.1/dbus-python-dbus-python-1.5.1.tar.gz
+        sha256: cab33626c4c2f69f9400eaa5a1b70b58f82c1220373258e45c3fe07a1958b544
   - name: python3-keyring
     buildsystem: simple
     build-commands:
@@ -35,6 +44,7 @@ modules:
       - type: file
         url: https://files.pythonhosted.org/packages/02/36/ecc85bc96c273dc8a11273ed4782272975e6338d4a3e9228621175edf0e3/jaraco_functools-4.6.0-py3-none-any.whl
         sha256: 99e3dc0060c5cbe8fcd1cdb36258e2a65ca40f1566b2033b12abb1bb44dd3c30
+      # jeepney is redundant with dbus-python, but it is listed as a requirement for keyring. Keyring will not compile without jeepney.  
       - type: file
         url: https://files.pythonhosted.org/packages/b2/a3/e137168c9c44d18eff0376253da9f1e9234d0239e0ee230d2fee6cea8e55/jeepney-0.9.0-py3-none-any.whl
         sha256: 97e5714520c16fc0a45695e5365a2e11b81ea79bba796e26f9f1d178cb182683
