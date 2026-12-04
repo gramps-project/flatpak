@@ -1,4 +1,5 @@
 Gramps flatpak 6.0.8--2
+  - for GrampsWebSync, allow system access to store sign-in password
   - for GrampsWebSync, add the following dependencies for python3-keyring
     - cffi
     - cryptography
