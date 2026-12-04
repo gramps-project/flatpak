@@ -5,6 +5,7 @@ Gramps flatpak 6.0.8--2
     - jaraco.classes-3.4.0
     - jaraco_context
     - jaraco_functools
+    - jeepney
     - dbus-python
     - more_itertools
     - pycparser
