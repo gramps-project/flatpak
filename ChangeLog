@@ -1,3 +1,17 @@
+Gramps flatpak 6.0.8--2
+  - for GrampsWebSync, allow system access to store sign-in password
+  - for GrampsWebSync, add the following dependencies for python3-keyring
+    - cffi
+    - cryptography
+    - jaraco.classes-3.4.0
+    - jaraco_context
+    - jaraco_functools
+    - jeepney
+    - dbus-python
+    - more_itertools
+    - pycparser
+    - secretstorage
+
 Gramps flatpak 6.0.8--1
   - update Gramps to 6.0.8
   - add python-imagesize
