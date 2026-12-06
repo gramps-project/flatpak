@@ -28,8 +28,10 @@ finish-args:
   - --share=ipc
 # needs network access for maps
   - --share=network
-# allow access to secrets for GrampsWebSync. Most tested distros do not work without this. The portal.secrets did not work consistently. 
-  - --own-name=org.freedesktop.secrets
+# allow access to secrets for GrampsWebSync. python-keyring requires dbus access to communicate with the system.
+# own-name allows extensive access to system secrets. talk-name=org.freedesktop.portal.Secrets requires changes to
+# GrampsWebSync to accomodate encrypted password storage inside the sandbox just for flatpak installs but not system installs.
+  - --talk-name=org.freedesktop.secrets
 # set the environment for app when run
   - --env=PYTHONPATH=/app/plugins/site-packages
   - --env=GI_TYPELIB_PATH=/app/lib/girepository-1.0
